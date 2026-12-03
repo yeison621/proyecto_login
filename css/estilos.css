@@ -1,0 +1,361 @@
+/* =========================================================
+   SISTEMA DE REGISTRO DE ESTUDIANTES
+   Estilos generales para login.html, registro.html e inicio.html
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+    --fondo: #f3f6fc;
+    --superficie: #ffffff;
+    --texto: #17233b;
+    --texto-suave: #71809a;
+    --primario: #3457d5;
+    --primario-oscuro: #243fae;
+    --secundario: #16a6a1;
+    --borde: #e2e8f2;
+    --error: #d83b55;
+    --sombra: 0 24px 70px rgba(31, 52, 100, .12);
+    --radio: 22px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 42px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', Arial, sans-serif;
+    color: var(--texto);
+    background:
+        radial-gradient(circle at 12% 12%, rgba(52, 87, 213, .14), transparent 28%),
+        radial-gradient(circle at 88% 85%, rgba(22, 166, 161, .13), transparent 30%),
+        linear-gradient(135deg, #f7f9ff 0%, #edf2fb 100%);
+}
+
+/* Tarjetas principales */
+.contenedor {
+    position: relative;
+    width: min(100%, 540px);
+    margin: 0 auto;
+    padding: 42px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .96);
+    border: 1px solid rgba(255, 255, 255, .85);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    animation: aparecer .55s ease both;
+}
+
+.contenedor::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--primario), #7187f0, var(--secundario));
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Manrope', 'DM Sans', sans-serif;
+    color: var(--texto);
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-size: clamp(27px, 4vw, 34px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -.8px;
+    text-align: center;
+}
+
+h2 {
+    margin: 0 0 18px;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+h3 {
+    margin: 30px 0 16px;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+h4 {
+    margin: 0 0 12px;
+    color: var(--primario);
+    font-size: 17px;
+}
+
+p {
+    color: var(--texto-suave);
+    line-height: 1.65;
+}
+
+.contenedor > p {
+    margin: 20px 0 0;
+    text-align: center;
+}
+
+/* Formularios */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 26px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 16px;
+    border: 1.5px solid var(--borde);
+    border-radius: 12px;
+    outline: none;
+    background: #f9fbff;
+    color: var(--texto);
+    font: inherit;
+    font-size: 14px;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease, transform .2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9aa6b9;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: #c3cfee;
+    background: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primario);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(52, 87, 213, .12);
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(22, 166, 161, .35);
+    outline-offset: 3px;
+}
+
+/* Botones */
+button {
+    min-height: 50px;
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primario), #526fe8);
+    color: #fff;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 9px 20px rgba(52, 87, 213, .22);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow: 0 13px 25px rgba(52, 87, 213, .28);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 5px 12px rgba(52, 87, 213, .18);
+}
+
+#cerrarSesion {
+    background: linear-gradient(135deg, #e14e66, #c83250);
+    box-shadow: 0 9px 20px rgba(200, 50, 80, .18);
+}
+
+#cerrarSesion:hover {
+    box-shadow: 0 13px 25px rgba(200, 50, 80, .24);
+}
+
+/* Enlaces */
+a {
+    color: var(--primario);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+a:hover {
+    color: var(--primario-oscuro);
+    text-decoration: underline;
+}
+
+/* Mensajes de validación */
+small {
+    display: block;
+    min-height: 14px;
+    margin: -9px 2px 0;
+    color: var(--error);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Página de bienvenida */
+#bienvenida {
+    margin: 10px 0 12px;
+    color: var(--primario);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#bienvenida + p {
+    text-align: center;
+}
+
+/* Formulario de registro de estudiantes */
+#formEstudiante {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+#formEstudiante button {
+    grid-column: 1 / -1;
+    margin-top: 5px;
+}
+
+/* Lista de estudiantes */
+#datosEstudiantes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+}
+
+#datosEstudiantes > div {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #fff, #f7f9ff);
+    box-shadow: 0 8px 22px rgba(31, 52, 100, .06);
+    overflow-wrap: anywhere;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#datosEstudiantes > div:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(31, 52, 100, .10);
+}
+
+#datosEstudiantes p {
+    margin: 8px 0;
+    color: #53627b;
+    font-size: 13px;
+}
+
+#datosEstudiantes strong {
+    color: var(--texto);
+}
+
+#datosEstudiantes hr {
+    height: 1px;
+    margin-top: 16px;
+    border: 0;
+    background: var(--borde);
+}
+
+/* La página de inicio puede contener más de una sección */
+body:has(#formEstudiante) {
+    display: block;
+}
+
+body:has(#formEstudiante) > .contenedor {
+    width: min(100%, 1100px);
+    margin: 0 auto;
+}
+
+body:has(#formEstudiante) > .contenedor > .contenedor {
+    width: 100%;
+    max-width: none;
+    margin: 20px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    background: transparent;
+}
+
+body:has(#formEstudiante) > .contenedor > .contenedor::before {
+    display: none;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 650px) {
+    body {
+        padding: 22px 12px;
+    }
+
+    .contenedor {
+        padding: 30px 22px;
+        border-radius: 18px;
+    }
+
+    #formEstudiante {
+        grid-template-columns: 1fr;
+    }
+
+    #formEstudiante button {
+        grid-column: auto;
+    }
+
+    #datosEstudiantes {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+

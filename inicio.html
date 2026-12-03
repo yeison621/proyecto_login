@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Página de inicio</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Bienvenido</h1>
+        <h2 id="bienvenida"></h2>
+        <p>Has iniciado sesión correctamente.</p>
+        <button id="cerrarSesion">Cerrar sesión</button>
+    </div>
+
+
+    <div class="contenedor">
+      <h2>Registro de estudiantes</h2>
+
+        <form id="formEstudiante">
+
+            <input type="text" name="nombre" placeholder="Nombre completo">
+            <input type="text" name="documento" placeholder="Documento">
+            <input type="number" name="edad" placeholder="Edad">
+            <input type="email" name="correo" placeholder="Correo electrónico">
+            <input type="tel" name="telefono" placeholder="Teléfono">
+            <input type="text" name="direccion" placeholder="Dirección">
+            <input type="text" name="ciudad" placeholder="Ciudad">
+            <input type="text" name="departamento" placeholder="Departamento">
+            <input type="date" name="fechaNacimiento">
+            <input type="text" name="genero" placeholder="Género">
+            <input type="text" name="programa" placeholder="Programa de formación">
+            <input type="text" name="institucion" placeholder="Institución">
+            <input type="text" name="ficha" placeholder="Número de ficha">
+            <input type="text" name="jornada" placeholder="Jornada">
+            <input type="text" name="contactoEmergencia" placeholder="Contacto de emergencia">
+
+            <button type="submit">Registrar estudiante</button>
+
+        </form>
+
+     <h3>Estudiantes registrados</h3>
+
+    <div id="datosEstudiantes"></div>
+</div>
+    </div>
+
+    <script src="js/inicio.js"></script>
+</body>
+</html>
